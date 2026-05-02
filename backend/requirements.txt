@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+playwright
+playwright-stealth
+ollama
+apscheduler
+pydantic
+pydantic-settings
+python-dotenv

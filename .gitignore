@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+.venv/
+.env
+data/*.db
+user_data/
+
+# Node
+node_modules/
+dist/
+.eslintcache
+
+# OS
+.DS_Store
