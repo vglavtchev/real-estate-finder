@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 
@@ -16,25 +16,23 @@ class SavedSearch(SavedSearchBase):
     last_run: Optional[datetime]
     created_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 class PropertyBase(BaseModel):
     id: str
     source: str
     address: str
     price: float
-    beds: int
-    baths: float
-    sqft: int
-    description: Optional[str]
+    beds: Optional[int] = 0
+    baths: Optional[float] = 0
+    sqft: Optional[int] = 0
+    description: Optional[str] = None
     url: str
-    images: Optional[List[str]]
-    ai_insights: Optional[Dict[str, Any]]
+    images: Optional[List[str]] = None
+    ai_insights: Optional[Dict[str, Any]] = None
 
 class Property(PropertyBase):
     last_seen: datetime
     first_seen: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
